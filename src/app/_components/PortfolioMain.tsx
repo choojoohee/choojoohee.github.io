@@ -145,6 +145,11 @@ export default function PortfolioMain() {
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }}
                 rows={3}
                 aria-label="질문 입력"
                 className="relative w-full resize-none bg-transparent text-[22px] leading-[1.45] font-medium text-neutral-100 outline-none placeholder:text-transparent"
