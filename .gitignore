@@ -42,3 +42,6 @@ next-env.d.ts
 
 # nested repo
 /next16-claude-starter/
+
+# GitHub rejects blobs over 100MB
+public/etc/GIF_1080x1350_ae.gif
