@@ -1,4 +1,31 @@
-When Cursor auto-generates a Git commit message for this repository, write it in Korean.
-On Windows, prefix the message with "회사 : ". On macOS, prefix the message with "집 : ".
-Format: 회사 : 커밋문구
-Format: 집 : 커밋문구
+When Cursor auto-generates a Git commit message for this repository, follow this exactly. Output one line only.
+
+## Prefix
+The prefix is chosen from the OS of the machine running Cursor, never from previous commits.
+
+This workspace path is /Users/choojoohee/Developer/choojoohee (macOS, Darwin). On this machine the message MUST start with "집 : " (집, one space, colon, one space).
+
+- macOS / Darwin / path under /Users/ → 집 : 
+- Windows / a drive-letter path such as D:\ → 회사 : 
+
+Git history on this repo incorrectly used "회사 : " from a Mac. Do not copy that prefix. If the OS is macOS, "회사 : " is wrong.
+
+## What the sentence describes
+After the prefix, write one Korean sentence about the change the user actually made.
+
+Read every changed path. A repetitive lockfile hunk is not more important than other files.
+
+Priority:
+1. src/, app/, components, pages, styles, and copy — describe the behavior or UI change.
+2. public/ and other content assets — name the folders and say what was added or updated (images, video, documents).
+3. package.json dependency intent — only when dependencies were actually added, removed, or upgraded on purpose.
+
+package-lock.json keys named "libc" are npm optional-dependency platform tags. Deleting them is lockfile noise. Never make that the subject when any other path changed. Do not write "package-lock.json에서 libc 항목 제거" unless the lockfile is the only file in the change.
+
+If src and public both changed, mention both. If only public assets changed, say that, not the lockfile.
+
+## Shape
+집 : <what changed and why, one sentence>
+
+Good: 집 : 포트폴리오 public에 프로젝트 이미지와 영상을 추가.
+Bad: package-lock.json에서 'libc' 항목 제거 및 관련 정보 정리.

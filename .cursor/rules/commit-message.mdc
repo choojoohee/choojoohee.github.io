@@ -1,0 +1,10 @@
+---
+description: macOS 커밋 메시지는 집 : 로 시작하고, 잠금 파일이 아니라 실제 변경을 쓴다
+alwaysApply: true
+---
+
+When Cursor auto-generates a Git commit message, follow `.cursorrules`.
+
+This machine is macOS. The message is one line and MUST start with `집 : `. Do not copy `회사 : ` from older commits. `회사 : ` is for Windows only.
+
+Describe src/, app/, and public/ changes. Ignore package-lock.json `libc` platform-tag deletions unless that file is the only change. Do not summarize a src or asset update as lockfile cleanup.
