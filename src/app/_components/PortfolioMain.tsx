@@ -68,11 +68,11 @@ const MENU: { label: string; hint: string; href?: string }[] = [
 
 export default function PortfolioMain() {
   const [query, setQuery] = useState("");
+  const [focused, setFocused] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [panelQuery, setPanelQuery] = useState("");
 
   // 첫 진입 스플래시: null=판단 전, true=표시, false=숨김 (최초 1회만)
-  const [logoPlay, setLogoPlay] = useState(false); // X 닫을 때만 로고 모핑
   // 인트로: 새로고침/첫 로드마다 실행 (ChooJoohee → 감성문구 → 메인)
   const [intro, setIntro] = useState(true);
   function finishIntro() {
@@ -95,9 +95,9 @@ export default function PortfolioMain() {
     window.history.pushState({ menu: label }, "");
   }
 
-  function closePanel(viaButton?: boolean) {
-    if (viaButton) setLogoPlay(true); // X로 닫을 때만 로고 모핑
-    window.history.back(); // popstate가 이전 상태(메인 등)로 복원
+  function closePanel() {
+    // X → 재로드/인트로 없이 즉시 메인으로 (상태만 닫음)
+    setActiveMenu(null);
   }
 
   function handleSubmit(e: FormEvent) {
@@ -116,13 +116,7 @@ export default function PortfolioMain() {
       <header className="flex items-center justify-between px-8 sm:px-12 py-7">
         <a href="/" aria-label="Choojoohee" className="inline-block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.svg"
-            alt="Choojoohee"
-            className="h-6 w-auto select-none"
-            style={{ animation: logoPlay ? "logoMorphClose .85s ease" : undefined }}
-            onAnimationEnd={() => setLogoPlay(false)}
-          />
+          <img src="/logo.svg" alt="Choojoohee" className="h-6 w-auto select-none" />
         </a>
         <nav className="flex items-center gap-7 text-[15px] text-neutral-500">
           {["About", "Work", "Contact"].map((label) => (
@@ -145,10 +139,12 @@ export default function PortfolioMain() {
             style={{ backgroundColor: CARD }}
           >
             <div className="relative min-h-[132px]">
-              {query === "" && <Typewriter phrases={PROMPTS} />}
+              {query === "" && !focused && <Typewriter phrases={PROMPTS} />}
               <textarea
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
                 rows={3}
                 aria-label="질문 입력"
                 className="relative w-full resize-none bg-transparent text-[22px] leading-[1.45] font-medium text-neutral-100 outline-none placeholder:text-transparent"
@@ -230,14 +226,14 @@ function Typewriter({ phrases }: { phrases: string[] }) {
         : full.slice(0, text.length + 1);
       setText(next);
 
-      let delay = del.current ? 40 : 65;
+      let delay = del.current ? 7 : 12;
       if (!del.current && next === full) {
         del.current = true;
-        delay = 1600;
+        delay = 850; // 다 치고 잠깐 멈췄다 빠짐
       } else if (del.current && next === "") {
         del.current = false;
         idx.current += 1;
-        delay = 350;
+        delay = 120;
       }
       timeout = setTimeout(tick, delay);
     };
