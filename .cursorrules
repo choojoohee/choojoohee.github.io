@@ -1,0 +1,4 @@
+When Cursor auto-generates a Git commit message for this repository, write it in Korean.
+On Windows, prefix the message with "회사 : ". On macOS, prefix the message with "집 : ".
+Format: 회사 : 커밋문구
+Format: 집 : 커밋문구
