@@ -1,0 +1,29 @@
+[
+  {
+    "id": "jungsi-pick",
+    "title": "정시 Pick (QupidAI)",
+    "category": "UI/UX",
+    "thumbnail": "/images/projects/jungsi-pick/thumbnail.webp",
+    "url": "/projects/jungsi-pick",
+    "menu": "Branding",
+    "tags": ["AI", "UX", "0→1", "Responsive", "Publishing"]
+  },
+  {
+    "id": "qupid-branding",
+    "title": "QupidAI 브랜딩",
+    "category": "Branding",
+    "thumbnail": "/projects/QupidAI/logo-3d.png",
+    "url": "/projects/qupid-branding",
+    "menu": "Branding",
+    "tags": ["Branding", "Logo", "0→1"]
+  },
+  {
+    "id": "storybook",
+    "title": "Children's Book Design",
+    "category": "Editorial & Publishing",
+    "thumbnail": "/images/projects/storybook/thumbnail.webp",
+    "url": "/projects/storybook",
+    "menu": "Books",
+    "tags": ["Editorial", "Illustration", "Storytelling"]
+  }
+]

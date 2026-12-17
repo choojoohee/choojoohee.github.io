@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const LIME = "#D4F94B";
 const BLUE = "#4241F9";
+const PURPLE = "#875FFF";
 const MIN = 0.4;
 const MAX = 2.4;
 
@@ -114,63 +115,61 @@ export default function ProcessBoard() {
           ))}
         </svg>
 
-        {/* 1. 리서치 카드 */}
-        <Card x={40} y={60} w={300}>
+        {/* 1. 포스트잇 (좌측, 붙는 연출) — 키워드 브레인스토밍 */}
+        <Sticky x={40} y={70} rotate={-4} delay={0.15}>Cupid · 화살</Sticky>
+        <Sticky x={52} y={240} rotate={3} delay={0.3}>연결 @</Sticky>
+        <Sticky x={36} y={410} rotate={-2} delay={0.45}>무한 가능성 ∞</Sticky>
+
+        {/* 2. 리서치 카드 (레퍼런스 2종 내장) */}
+        <Card x={260} y={30} w={300}>
           <p className="text-center text-[15px] font-bold text-neutral-900">Research</p>
-          <p className="mb-3 text-center text-[11px] text-neutral-400">브랜드 리서치 · 레퍼런스</p>
-          <div className="h-[120px] w-full rounded-md bg-gradient-to-br from-neutral-200 to-neutral-300" />
-          <p className="mt-3 text-[12px] leading-relaxed text-neutral-500">
-            둥글고 부드러운 인상, 소문자 워드마크, 손으로 쓴 듯한 따뜻함 — 로고의 방향을 잡기 위한 자료 수집.
-          </p>
+          <p className="mb-4 text-center text-[11px] text-neutral-400">브랜드 리서치 · 레퍼런스</p>
+
+          <div className="aspect-[583/360] w-full overflow-hidden rounded-md bg-neutral-900">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/QupidAI/logo-refe-1.png" alt="큐피드 화살 레퍼런스" draggable={false} className="h-full w-full object-cover" />
+          </div>
+          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">Reference</p>
+          <p className="mt-0.5 text-[13px] font-semibold text-neutral-800">큐피드 화살</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-500">AI가 한계의 장벽을 뚫고 인간 ∙ 지식 ∙ 기술을 연결지어줌을 형상화</p>
+
+          <div className="mt-5 aspect-[583/360] w-full overflow-hidden rounded-md bg-neutral-900">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/QupidAI/logo-refe-2.png" alt="행성 고리 레퍼런스" draggable={false} className="h-full w-full object-cover" />
+          </div>
+          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">Reference</p>
+          <p className="mt-0.5 text-[13px] font-semibold text-neutral-800">행성 고리</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-500">무한한 가능성을 상징. 연결된 지식 네트워크를 확장하며 새로운 가능성을 창출</p>
         </Card>
 
-        {/* 2~4. 포스트잇 (붙는 연출) */}
-        <Sticky x={420} y={70} rotate={-4} delay={0.15}>둥근·부드러운 인상</Sticky>
-        <Sticky x={430} y={230} rotate={3} delay={0.3}>소문자 워드마크</Sticky>
-        <Sticky x={415} y={385} rotate={-2} delay={0.45}>주색: 라임 #D4F94B</Sticky>
-
-        {/* 5~6. 레퍼런스 — 큐피드 화살 · 행성 고리 → 스케치로 연결 */}
-        <RefCard
-          x={700}
-          y={40}
-          src="/projects/QupidAI/logo-refe-1.png"
-          title="큐피드 화살"
-          desc="AI가 한계의 장벽을 뚫고 인간 ∙ 지식 ∙ 기술을 연결지어줌을 형상화"
-        />
-        <RefCard
-          x={700}
-          y={370}
-          src="/projects/QupidAI/logo-refe-2.png"
-          title="행성 고리"
-          desc="무한한 가능성을 상징. 연결된 지식 네트워크를 확장하며 새로운 가능성을 창출"
-        />
-
-        {/* 7~8. 스케치 */}
-        <Card x={1040} y={150} w={380} flush>
+        {/* 3. 스케치 01 */}
+        <Card x={640} y={160} w={380} flush>
           <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/projects/QupidAI/logo-sketch.png"
-              alt="Qupid AI 로고 스케치"
-              draggable={false}
-              className="h-full w-full object-cover"
-            />
+            <img src="/projects/QupidAI/logo-sketch.png" alt="Qupid AI 로고 스케치" draggable={false} className="h-full w-full object-cover" />
           </div>
           <div className="px-4 py-3">
             <p className="text-[12px] font-semibold text-neutral-700">스케치 01</p>
             <p className="mt-0.5 text-[11px] text-neutral-400">화살 + 고리 결합 형태 탐색</p>
           </div>
         </Card>
-        <Card x={1080} y={500} w={300} flush>
-          {/* 이미지 비율(2:3)에 카드를 맞춰 잘리지 않게 */}
+
+        {/* 4. Layout concept (스케치01 아래) */}
+        <div
+          data-pop
+          className="absolute rounded-lg bg-white px-4 py-3 text-[12px] leading-relaxed text-neutral-600 shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
+          style={{ left: 620, top: 600, width: 300 }}
+        >
+          <span className="font-semibold text-neutral-800">Layout concept</span>
+          <br />
+          큐피드의 화살과 행성 고리를 결합하여 AI의 정밀함과 연결성을 상징
+        </div>
+
+        {/* 5. 스케치 02 */}
+        <Card x={1060} y={130} w={300} flush>
           <div className="aspect-[2/3] w-full overflow-hidden bg-neutral-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/projects/QupidAI/logo-grid.png"
-              alt="Qupid AI 로고 그리드"
-              draggable={false}
-              className="h-full w-full object-contain"
-            />
+            <img src="/projects/QupidAI/logo-grid.png" alt="Qupid AI 로고 그리드" draggable={false} className="h-full w-full object-contain" />
           </div>
           <div className="px-4 py-3">
             <p className="text-[12px] font-semibold text-neutral-700">스케치 02</p>
@@ -178,40 +177,41 @@ export default function ProcessBoard() {
           </div>
         </Card>
 
-        {/* 7. 컬러 스와치 */}
+        {/* 6. 컬러 스와치 */}
         <div
           data-pop
           className="absolute rounded-xl bg-white p-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
-          style={{ left: 1520, top: 60, width: 150 }}
+          style={{ left: 1340, top: 80, width: 150 }}
         >
-          <div className="flex h-[96px] items-start justify-start rounded-md p-2 text-[12px] font-semibold text-neutral-900" style={{ backgroundColor: LIME }}>
-            212,249,75
+          <div className="flex h-[96px] items-start justify-start rounded-md p-2 text-[12px] font-semibold text-white" style={{ backgroundColor: PURPLE }}>
+            135, 95, 255
           </div>
-          <p className="mt-2 text-center text-[12px] text-neutral-500">Lime · #D4F94B</p>
+          <p className="mt-2 text-center text-[12px] text-neutral-500">Purple · #875FFF</p>
         </div>
 
-        {/* 8. 최종 로고 카드 */}
-        <Card x={1480} y={320} w={330}>
+        {/* 7-1. 최종 로고 — CI (워드마크) */}
+        <Card x={1540} y={70} w={330}>
           <p className="mb-3 text-[12px] font-semibold text-neutral-700">최종 로고</p>
-          <div className="flex h-[150px] w-full items-center justify-center rounded-md bg-white px-4 shadow-inner">
+          <div className="flex h-[120px] w-full items-center justify-center rounded-md bg-white px-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/common/logo.svg" alt="Choojoohee" className="max-h-[70px] w-auto" />
+            <img src="/projects/QupidAI/logo-ci-black.svg" alt="QupidAI 로고" draggable={false} className="max-h-[56px] w-auto" />
           </div>
           <p className="mt-3 text-[12px] leading-relaxed text-neutral-500">
-            리서치 → 키워드 → 스케치 → 컬러를 거쳐 완성한 소문자 라운드 워드마크.
+            큐피드의 화살과 행성 고리를 결합해 완성한 QupidAI 심볼과 워드마크.
           </p>
         </Card>
 
-        {/* 설명 쪽지 */}
-        <div
-          data-pop
-          className="absolute rounded-lg bg-white px-4 py-3 text-[12px] leading-relaxed text-neutral-600 shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
-          style={{ left: 60, top: 440, width: 300 }}
-        >
-          <span className="font-semibold text-neutral-800">Layout concept</span>
-          <br />
-          큐피드의 화살과 행성 고리를 결합하여 AI의 정밀함과 연결성을 상징
-        </div>
+        {/* 7-2. 최종 로고 — 3D */}
+        <Card x={1540} y={360} w={330}>
+          <p className="mb-3 text-[12px] font-semibold text-neutral-700">최종 로고</p>
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-md bg-gradient-to-br from-[#F0EEFF] to-[#E3DEFF]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/QupidAI/logo-3d.png" alt="QupidAI 3D 로고" draggable={false} className="h-full w-full object-contain" />
+          </div>
+          <p className="mt-3 text-[12px] leading-relaxed text-neutral-500">
+            심볼에 질감과 입체감을 더해 구현한 3D 로고.
+          </p>
+        </Card>
       </div>
 
       {/* 우하단 줌 인디케이터 */}
@@ -236,14 +236,11 @@ export default function ProcessBoard() {
 
 // 화살표 경로들 (캔버스 좌표)
 const ARROWS = [
-  "M 345,180 C 390,180 395,150 418,120", // 리서치 → 포스트잇
-  "M 578,125 C 630,125 650,150 694,155", // 키워드 → 큐피드 화살
-  "M 575,445 C 630,445 650,470 694,480", // 키워드 → 행성 고리
-  "M 965,165 C 1000,165 1012,225 1036,238", // 큐피드 화살 → 스케치01
-  "M 965,490 C 1005,480 1012,365 1036,345", // 행성 고리 → 스케치01
-  "M 1230,452 C 1231,465 1231,478 1230,494", // 스케치01 → 스케치02
-  "M 1385,740 C 1440,730 1480,640 1520,588", // 스케치02 → 최종로고
-  "M 1595,205 C 1600,250 1600,290 1600,315", // 컬러 → 최종로고
+  "M 560,320 C 600,300 612,250 640,240", // 리서치 → 스케치01
+  "M 1020,280 C 1036,258 1046,208 1060,198", // 스케치01 → 스케치02
+  "M 1360,300 C 1450,280 1496,212 1538,188", // 스케치02 → 최종로고(CI)
+  "M 1492,150 C 1512,152 1524,156 1536,160", // 컬러 → 최종로고(CI)
+  "M 1700,300 C 1700,322 1700,344 1700,356", // CI → 3D
 ];
 
 function Card({ x, y, w, flush = false, children }: { x: number; y: number; w: number; flush?: boolean; children: ReactNode }) {

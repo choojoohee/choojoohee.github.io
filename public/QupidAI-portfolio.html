@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QupidAI · 추주희 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ================= 기본 ================= */
+:root{
+  --bg:#0c0b12; --bg2:#15131f; --card:#1c1a28; --card2:#24212f; --line:rgba(255,255,255,.12);
+  --v:#875fff; --v2:#b39dff; --v3:#5b2eff; --pink:#ff7ad9; --ok:#34d399; --warn:#ff8a5c;
+  --w:#fff; --w80:rgba(255,255,255,.8); --w60:rgba(255,255,255,.6); --w40:rgba(255,255,255,.4); --w20:rgba(255,255,255,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050409;overflow:hidden}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--w);letter-spacing:-.02em;word-break:keep-all}
+main{position:absolute;left:50%;top:calc(50% - 30px);width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5))}
+section{position:absolute;inset:0;display:none;overflow:hidden;background:var(--bg);padding:120px 120px 100px}
+section.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.head,.foot{position:absolute;left:120px;right:120px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--w40)}
+.head{top:48px}.foot{bottom:44px}
+.head b{color:var(--w);font-weight:700;letter-spacing:.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:var(--v2);letter-spacing:.04em;text-transform:uppercase}
+.eyebrow::before{content:'';width:28px;height:2px;background:var(--v)}
+h1{font-size:72px;line-height:1.22;font-weight:800;letter-spacing:-.045em}
+h2{font-size:52px;line-height:1.28;font-weight:800;letter-spacing:-.04em}
+h3{font-size:30px;line-height:1.35;font-weight:700;letter-spacing:-.03em}
+p{font-size:24px;line-height:1.6;color:var(--w60)}
+em{font-style:normal;color:var(--v2)}
+.hl{background:linear-gradient(90deg,var(--v2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--w20);border-radius:999px;font-size:18px;color:var(--w80)}
+.chip.on{background:var(--v);border-color:var(--v);color:#fff;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px}
+.grid{display:grid;gap:24px}
+.row{display:flex;gap:24px;align-items:center}
+.big{font-size:96px;font-weight:800;line-height:1;letter-spacing:-.05em}
+.mid{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.sm{font-size:18px;color:var(--w40);line-height:1.5}
+.note{position:absolute;left:120px;right:120px;bottom:84px;font-size:16px;color:var(--w40)}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55;pointer-events:none}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ================= 표지 ================= */
+.cover{background:radial-gradient(ellipse at 78% 30%,#3a1f99 0,transparent 55%),radial-gradient(ellipse at 15% 90%,#2a0f5e 0,transparent 50%),var(--bg)}
+.cover .mega{position:absolute;left:100px;top:300px;font-size:260px;line-height:.86;font-weight:900;letter-spacing:-.07em}
+.cover .mega span{display:block}
+.cover .mega .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.cover .zero{position:absolute;right:120px;top:150px;width:640px;height:640px}
+.cover .tag{position:absolute;left:120px;bottom:120px;display:flex;gap:12px;flex-wrap:wrap;max-width:1100px}
+
+/* ================= 폰 · 화면 목업 ================= */
+.phone{width:360px;height:740px;border-radius:52px;background:#000;border:10px solid #2a2833;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06) inset;position:relative;overflow:hidden;flex:none}
+.phone .scr{position:absolute;inset:0;background:#1e1e1e;font-size:15px;color:#fff;overflow:hidden}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#000;border-radius:20px;z-index:5}
+.m-head{background:#000;padding:52px 16px 0}
+.m-head .t{display:flex;justify-content:space-between;align-items:center;height:44px}
+.m-head .t b{font-size:20px}
+.m-pill{display:flex;align-items:center;gap:6px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.15);padding:0 10px 0 4px;font-size:13px}
+.m-pill i{width:26px;height:26px;border-radius:50%;background:#7c5cff;display:block}
+.m-tabs{display:flex;gap:16px;font-size:14px;color:rgba(255,255,255,.45);height:40px;align-items:center;white-space:nowrap}
+.m-tabs .on{color:#fff;font-weight:700;box-shadow:inset 0 -2px #fff;height:100%;display:flex;align-items:center}
+.m-body{padding:16px}
+.m-sec{font-size:17px;font-weight:700;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.m-badge{font-size:11px;border:1px solid #ff8a5c;color:#ff8a5c;border-radius:999px;padding:1px 8px;font-weight:600}
+.m-table{border:1px solid #000;border-radius:14px;overflow:hidden;font-size:13px}
+.m-table .tr{display:grid;grid-template-columns:24% 37% 1fr;border-top:1px solid rgba(255,255,255,.08)}
+.m-table .tr>div{padding:10px 8px;text-align:center}
+.m-table .th>div{background:#2c2d36;color:rgba(255,255,255,.8)}
+.m-table .tr>div:first-child{background:#2c2d36;color:rgba(255,255,255,.8);text-align:left}
+.m-table .tr>div:not(:first-child){background:#111214}
+.m-cta{position:absolute;left:12px;right:12px;bottom:16px;display:flex;gap:8px;align-items:center}
+.m-cta .btn{flex:1;height:52px;border-radius:999px;background:linear-gradient(90deg,#ff6ad5,#875fff 55%,#4f7bff);display:grid;place-items:center;font-weight:700;font-size:16px}
+.m-cta .ic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.m-cta .orb{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#8ab4ff 18%,#5b2eff 55%,#120a3a 100%);box-shadow:0 0 18px #7c5cff}
+.m-card{background:#111;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.m-card .lg{width:30px;height:30px;border-radius:50%;background:#fff;flex:none}
+.m-card .tx{flex:1;min-width:0}
+.m-card .u{font-size:11px;color:rgba(255,255,255,.55)}
+.m-card .d{font-size:14px}
+.tier{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.t-a{background:rgba(52,211,153,.16);color:#34d399}.t-b{background:rgba(96,165,250,.16);color:#60a5fa}.t-c{background:rgba(248,113,113,.16);color:#f87171}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#2d2b37;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.3);padding:20px 20px 24px}
+
+.desk{width:1040px;border-radius:22px;background:#1e1e1e;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden;flex:none}
+.desk .bar{height:40px;background:#111;display:flex;align-items:center;gap:8px;padding:0 16px}
+.desk .bar i{width:11px;height:11px;border-radius:50%;background:#444;display:block}
+
+/* ================= 인포그래픽 ================= */
+.donut{width:360px;height:360px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:240px;height:240px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center}
+.bar-row{display:grid;grid-template-columns:170px 1fr 120px;align-items:center;gap:20px;font-size:22px;margin:14px 0}
+.bar-row .tr{height:22px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
+.bar-row .tr i{display:block;height:100%;border-radius:999px}
+.bar-row b{text-align:right;font-size:24px}
+.stack{display:flex;height:64px;border-radius:14px;overflow:hidden;font-size:18px;font-weight:700}
+.stack>div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.s-m{background:var(--v)}.s-d{background:#3b3850}.s-t{background:#6b6488}
+.legend{display:flex;gap:24px;font-size:18px;color:var(--w60)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:30px;height:380px;padding-top:20px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:12px}
+.cols .c i{display:block;width:100%;max-width:110px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--v2),var(--v3))}
+.cols .c.dim i{background:#3b3850}
+.cols .c b{font-size:28px}
+.cols-x{display:flex;gap:30px;margin-top:14px}
+.cols-x span{flex:1;text-align:center;font-size:18px;color:var(--w60)}
+.kpi{display:flex;flex-direction:column;gap:10px}
+.kpi small{font-size:20px;color:var(--w60)}
+.arrow{font-size:40px;color:var(--v2)}
+.step{display:flex;flex-direction:column;gap:14px;padding:34px;border-radius:24px;background:var(--card);border:1px solid var(--line);flex:1}
+.step .n{font-size:18px;font-weight:700;color:var(--v2)}
+.check{list-style:none;display:flex;flex-direction:column;gap:14px}
+.check li{font-size:22px;color:var(--w80);padding-left:34px;position:relative;line-height:1.45}
+.check li::before{content:'';position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:5px;background:var(--v)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:70px}
+.tl::before{content:'';position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--w20),var(--v))}
+.tl>div{position:relative;padding-top:44px}
+.tl>div::before{content:'';position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--v)}
+.tl>div.on::before{background:var(--v);box-shadow:0 0 24px var(--v)}
+.tl b{display:block;font-size:22px;color:var(--v2);margin-bottom:8px}
+.tl h4{font-size:24px;font-weight:700;margin-bottom:8px;line-height:1.35}
+.tl p{font-size:18px;line-height:1.5}
+
+/* ================= 하단 내비 ================= */
+nav{position:fixed;left:0;right:0;bottom:0;height:60px;background:#0b0a10;border-top:1px solid #1f1d29;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:14px Pretendard,sans-serif;z-index:10}
+nav button,nav select{height:38px;border:0;border-radius:8px;background:#22202c;color:#fff;padding:0 14px;font:inherit;cursor:pointer}
+nav button:hover{background:var(--v)}nav button:disabled{opacity:.3;cursor:default}
+nav .count{min-width:64px;text-align:center;color:#aaa}
+@media(max-width:640px){nav select{max-width:38vw}nav .pdf{display:none}}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{overflow:visible;background:#000}nav{display:none}main{position:static;transform:none;width:1920px;height:auto}section{position:relative;display:block;height:1080px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}section.active{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 01 표지 -->
+<section class="cover active" data-title="Cover">
+  <div class="head"><b>CHOO JOOHEE</b><span>Product Designer · Design Engineer</span></div>
+  <div class="glow" style="width:700px;height:700px;right:60px;top:60px;background:#6b3dff"></div>
+  <svg class="zero" viewBox="0 0 640 640" aria-hidden="true">
+    <defs><linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7c8ff"/><stop offset=".55" stop-color="#875fff"/><stop offset="1" stop-color="#ff7ad9"/></linearGradient></defs>
+    <circle cx="320" cy="320" r="250" fill="none" stroke="url(#zg)" stroke-width="3" stroke-dasharray="6 10" opacity=".7"/>
+    <text x="320" y="300" text-anchor="middle" fill="#fff" font-size="150" font-weight="900" font-family="Pretendard,sans-serif" letter-spacing="-8">0→1</text>
+    <text x="320" y="380" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="30" font-weight="600" font-family="Pretendard,sans-serif">from prototype to product</text>
+  </svg>
+  <div class="mega"><span>QUPID</span><span class="o">AI</span></div>
+  <div style="position:absolute;left:120px;top:150px">
+    <div class="eyebrow">이투스 AI융합연구소 · 2025 — 2026</div>
+  </div>
+  <div style="position:absolute;left:120px;top:780px;max-width:1100px">
+    <h3 style="font-size:40px;font-weight:700">기술 검증용 프로토타입을<br>실제로 쓰이는 AI 입시 서비스로 만들었습니다.</h3>
+  </div>
+  <div class="tag">
+    <span class="chip on">Data-driven Design</span><span class="chip">Problem Definition</span><span class="chip">Conversion Optimization</span><span class="chip">End-to-End Execution</span><span class="chip">Ownership</span>
+  </div>
+  <div class="foot"><span>QupidAI — 교육 전문 AI 에이전트</span><span>01</span></div>
+</section>
+
+<!-- 02 프로젝트 개요 -->
+<section data-title="Overview">
+  <div class="head"><b>QUPID AI</b><span>Project Overview</span></div>
+  <div class="eyebrow">Overview</div>
+  <h1 style="margin:22px 0 56px">디자인 설계부터 구현·검증·배포까지<br><span class="hl">끝까지 책임진 프로덕트</span></h1>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:28px">
+    <div class="card" style="display:flex;flex-direction:column;gap:26px">
+      <div class="row" style="justify-content:space-between"><span class="sm">서비스</span><h3>QupidAI · 정시 Pick 외 AI 입시 서비스</h3></div>
+      <div class="row" style="justify-content:space-between"><span class="sm">기간</span><h3>2025.10 — 현재 (Next.js 기준)</h3></div>
+      <div class="row" style="justify-content:space-between"><span class="sm">역할</span><h3>UI/UX 설계 · 디자인 시스템 · 프론트엔드 구현</h3></div>
+      <div class="row" style="justify-content:space-between"><span class="sm">기술</span><h3>Next.js · TypeScript · Tailwind / HTML · CSS · jQuery</h3></div>
+      <div class="row" style="justify-content:space-between"><span class="sm">분석</span><h3>GA4 · Microsoft Clarity</h3></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+      <div class="card" style="padding:32px"><div class="sm">Next.js 레포 커밋</div><div class="mid" style="margin:14px 0 10px">312<span style="font-size:28px">건</span></div><p style="font-size:19px">팀 내 기여 2위 · 2025.10.22 첫 커밋</p></div>
+      <div class="card" style="padding:32px"><div class="sm">정시 Pick 화면 코드</div><div class="mid" style="margin:14px 0 10px">7,377<span style="font-size:28px">줄</span></div><p style="font-size:19px">UI 폴더에 직접 작성한 코드(추가 기준)</p></div>
+      <div class="card" style="padding:32px"><div class="sm">디자인 시스템 가이드</div><div class="mid" style="margin:14px 0 10px">49<span style="font-size:28px">종</span></div><p style="font-size:19px">컴포넌트 가이드 페이지 · 커밋 34/37건 작성</p></div>
+      <div class="card" style="padding:32px"><div class="sm">서비스 HTML 퍼블리싱</div><div class="mid" style="margin:14px 0 10px">112<span style="font-size:28px">건</span></div><p style="font-size:19px">메인·상품·프로모션 페이지 커밋</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>커밋·코드 수치: 사내 Git 저장소(qupid-ai-web, qupid_ai) 기준 · 2026.12.16</span><span>02</span></div>
+</section>
+
+<!-- 03 0→1 -->
+<section data-title="From 0 to 1">
+  <div class="head"><b>QUPID AI</b><span>01 — Building from zero</span></div>
+  <div class="eyebrow">From 0 to 1</div>
+  <h1 style="margin:22px 0 18px">기능을 시연하던 프로토타입에서<br>매일 쓰이는 서비스로</h1>
+  <p style="max-width:1300px">기술 검증용 화면만 있던 상태에서 서비스의 첫 화면, 정보 구조, 디자인 시스템을 만들고 Next.js 프론트엔드로 직접 옮겼습니다.</p>
+  <div class="tl">
+    <div><b>2025.10</b><h4>Next.js 전환 시작</h4><p>레포 생성 8일 만에 첫 커밋, 공통 테이블·GNB·프로필 UI 구축</p></div>
+    <div><b>2025.11</b><h4>정시 Pick 첫 출시</h4><p>리포트·전략 설계 화면과 결과 PDF 디자인·구현</p></div>
+    <div><b>2026.09</b><h4>고등 서비스 확장</h4><p>보관함·학생부 제출 바텀시트·고등 PDF 반영</p></div>
+    <div><b>2026.10</b><h4>디자인 시스템</h4><p>CTA·버튼·카드 등 49종 컴포넌트 가이드 정리</p></div>
+    <div class="on"><b>2026.11</b><h4>데이터로 문제 정의</h4><p>GA4 기기별 분석 · Clarity 직접 연동 · 결제 페이지 개선</p></div>
+    <div class="on"><b>2026.12</b><h4>모바일 전환 개선</h4><p>정시 Pick 모바일 반응형 · 로그인 모달 · 메인 속도 개선</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:70px">
+    <div class="card" style="padding:30px"><h3>설계</h3><p style="font-size:20px;margin-top:8px">정보 구조 · 화면 흐름 · 컴포넌트 기준</p></div>
+    <div class="card" style="padding:30px"><h3>구현</h3><p style="font-size:20px;margin-top:8px">Next.js · TypeScript로 화면을 직접 코딩</p></div>
+    <div class="card" style="padding:30px"><h3>검증 · 배포</h3><p style="font-size:20px;margin-top:8px">타입·린트 검사 → QA → 개발 서버 배포</p></div>
+  </div>
+  <div class="foot"><span>일정: Git 커밋 이력 기준</span><span>03</span></div>
+</section>
+
+<!-- 04 브랜드 -->
+<section data-title="Brand">
+  <div class="head"><b>QUPID AI</b><span>02 — Brand identity</span></div>
+  <div style="display:flex;gap:80px;align-items:center;height:820px">
+    <div style="flex:1">
+      <div class="eyebrow">Brand</div>
+      <h1 style="margin:22px 0 30px">기술과 사람, 교육을<br>하나의 곡선으로</h1>
+      <p>QupidAI의 Q 로고를 그리드 위에서 설계하고, 이를 다크 테마 UI의 기준 색과 형태로 확장했습니다. 서비스 전체가 같은 보라 계열 톤과 곡선 언어를 쓰도록 디자인 시스템에 담았습니다.</p>
+      <div class="row" style="margin-top:44px;gap:14px">
+        <div style="width:96px;height:96px;border-radius:20px;background:#1e1e1e;border:1px solid var(--line)"></div>
+        <div style="width:96px;height:96px;border-radius:20px;background:#2d2b37"></div>
+        <div style="width:96px;height:96px;border-radius:20px;background:#5b2eff"></div>
+        <div style="width:96px;height:96px;border-radius:20px;background:#875fff"></div>
+        <div style="width:96px;height:96px;border-radius:20px;background:#ff7ad9"></div>
+      </div>
+      <div class="row sm mono" style="margin-top:12px;gap:14px"><span style="width:96px">#1E1E1E</span><span style="width:96px">#2D2B37</span><span style="width:96px">#5B2EFF</span><span style="width:96px">#875FFF</span><span style="width:96px">#FF7AD9</span></div>
+    </div>
+    <div style="width:520px;height:780px;border-radius:32px;background:#fff;overflow:hidden;flex:none"><img src="projects/QupidAI/pf/logo-study.webp" alt="Q 로고 그리드 설계" style="width:100%;height:100%;object-fit:cover"></div>
+    <div style="width:420px;height:420px;flex:none;display:grid;place-items:center;border-radius:32px;background:radial-gradient(circle,#3a1f99,transparent 70%)"><img src="projects/QupidAI/pf/logo-3d.webp" alt="QupidAI 3D 로고" style="width:100%"></div>
+  </div>
+  <div class="foot"><span>로고 그리드 연구 · 3D 로고 · 서비스 컬러 토큰</span><span>04</span></div>
+</section>
+
+<!-- 05 데이터: 유입 -->
+<section data-title="Data — Traffic">
+  <div class="head"><b>QUPID AI</b><span>03 — Data-driven Design</span></div>
+  <div class="eyebrow">Data-driven Design</div>
+  <h1 style="margin:22px 0 50px">방문자 10명 중 6명은<br><span class="hl">휴대폰으로</span> 들어오고 있었습니다.</h1>
+  <div style="display:flex;gap:70px;align-items:center">
+    <div class="donut" style="background:conic-gradient(var(--v) 0 57.6%,#3b3850 57.6% 93.8%,#6b6488 93.8% 100%)"><div><div><div class="mid">57.6%</div><div class="sm" style="margin-top:8px;font-size:20px">모바일 활성 사용자</div></div></div></div>
+    <div style="flex:1">
+      <div class="legend" style="margin-bottom:26px"><span><i style="background:var(--v)"></i>모바일 28,274명</span><span><i style="background:#3b3850"></i>데스크톱 17,761명</span><span><i style="background:#6b6488"></i>태블릿 2,975명</span></div>
+      <h3 style="margin-bottom:10px">유입 채널 (세션 비중)</h3>
+      <div class="bar-row"><span>Direct</span><div class="tr"><i style="width:100%;background:var(--v)"></i></div><b>32.3%</b></div>
+      <div class="bar-row"><span>Organic Search</span><div class="tr"><i style="width:59.8%;background:var(--v)"></i></div><b>19.4%</b></div>
+      <div class="bar-row"><span>Organic Social</span><div class="tr"><i style="width:41.6%;background:var(--v2)"></i></div><b>13.5%</b></div>
+      <div class="bar-row"><span>Unassigned</span><div class="tr"><i style="width:40%;background:#6b6488"></i></div><b>13.0%</b></div>
+      <div class="bar-row"><span>Referral</span><div class="tr"><i style="width:26.3%;background:#6b6488"></i></div><b>8.5%</b></div>
+    </div>
+    <div class="card" style="width:400px;flex:none">
+      <div class="sm">2026년 활성 사용자</div><div class="big" style="margin:16px 0">49,076</div>
+      <div class="sm">총 세션 73,687 · 신규 사용자 48,272</div>
+    </div>
+  </div>
+  <div class="foot"><span>GA4 · 2026.01.01 — 12.15 · 기기 카테고리 / 세션 기본 채널 그룹</span><span>05</span></div>
+</section>
+
+<!-- 06 문제 정의 -->
+<section data-title="Problem">
+  <div class="head"><b>QUPID AI</b><span>04 — Problem Definition</span></div>
+  <div class="eyebrow">Problem Definition</div>
+  <h1 style="margin:22px 0 46px">들어오는 사람은 모바일인데,<br>가입과 결제는 <span class="hl">PC에서만</span> 일어나고 있었습니다.</h1>
+  <div style="display:flex;flex-direction:column;gap:26px">
+    <div class="row" style="gap:30px"><span style="width:190px;font-size:24px;font-weight:700">활성 사용자</span><div class="stack" style="flex:1"><div class="s-m" style="width:57.6%">모바일 57.6%</div><div class="s-d" style="width:36.2%">데스크톱 36.2%</div><div class="s-t" style="width:6.2%"></div></div></div>
+    <div class="row" style="gap:30px"><span style="width:190px;font-size:24px;font-weight:700">회원가입 완료</span><div class="stack" style="flex:1"><div class="s-m" style="width:33.1%">모바일 33.1%</div><div class="s-d" style="width:56.1%">데스크톱 56.1%</div><div class="s-t" style="width:10.8%">태블릿</div></div></div>
+    <div class="row" style="gap:30px"><span style="width:190px;font-size:24px;font-weight:700">구매</span><div class="stack" style="flex:1"><div class="s-m" style="width:12.7%">12.7%</div><div class="s-d" style="width:85.9%">데스크톱 85.9%</div><div class="s-t" style="width:1.4%"></div></div></div>
+    <div class="row" style="gap:30px"><span style="width:190px;font-size:24px;font-weight:700">매출</span><div class="stack" style="flex:1"><div class="s-m" style="width:9.5%">9.5%</div><div class="s-d" style="width:90.1%">데스크톱 90.1%</div><div class="s-t" style="width:.4%"></div></div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:46px">
+    <div class="card" style="padding:30px"><div class="sm">가입 완료율 (가입 완료 ÷ 활성 사용자)</div><div class="row" style="margin-top:14px;align-items:baseline;gap:16px"><span class="mid">5.1%</span><span style="font-size:24px;color:var(--w40)">vs PC 13.7%</span></div></div>
+    <div class="card" style="padding:30px"><div class="sm">사용자당 평균 참여 시간</div><div class="row" style="margin-top:14px;align-items:baseline;gap:16px"><span class="mid">22초</span><span style="font-size:24px;color:var(--w40)">vs PC 2분 49초</span></div></div>
+    <div class="card" style="padding:30px"><div class="sm">참여율</div><div class="row" style="margin-top:14px;align-items:baseline;gap:16px"><span class="mid">40.2%</span><span style="font-size:24px;color:var(--w40)">vs PC 59.6%</span></div></div>
+  </div>
+  <div class="foot"><span>GA4 · 2026.01.01 — 12.15 · complete_signup / purchase 이벤트, 기기 카테고리별</span><span>06</span></div>
+</section>
+
+<!-- 07 가설과 접근 -->
+<section data-title="Hypothesis">
+  <div class="head"><b>QUPID AI</b><span>05 — Hypothesis &amp; Approach</span></div>
+  <div class="eyebrow">Ownership</div>
+  <h1 style="margin:22px 0 22px">누가 시키기 전에<br>이탈 지점을 직접 찾아 나섰습니다.</h1>
+  <p style="max-width:1400px">유입은 늘었는데 가입과 결제가 따라오지 않는 이유를 두 가지 가설로 정리하고, 데이터를 더 볼 수 있도록 분석 도구부터 직접 붙였습니다.</p>
+  <div class="row" style="margin-top:60px;align-items:stretch;gap:28px">
+    <div class="step"><span class="n">HYPOTHESIS 01</span><h3>휴대폰에서는<br>서비스를 쓰기 어렵다</h3><p style="font-size:21px">PC 기준으로 만든 화면이 휴대폰에서 축소되어 보이고, 성적 입력·결과 표가 작게 깨졌습니다.</p></div>
+    <div class="step"><span class="n">HYPOTHESIS 02</span><h3>결제 화면이<br>한 번에 이해되지 않는다</h3><p style="font-size:21px">포인트·패키지·환불 조건이 흩어져 있어 결제 직전에 판단을 미루기 쉬웠습니다.</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#3a1f99,#1c1a28)"><span class="n">ACTION</span><h3>행동 데이터를<br>직접 수집</h3><ul class="check" style="margin-top:6px"><li>GA4 기기·채널·이벤트 분석</li><li>Microsoft Clarity 직접 연동 (2026.11.23)</li><li>가입·결제 탐색 분석 보고서 구성</li></ul></div>
+  </div>
+  <div class="foot"><span>Clarity 연동: GTM 헤더 스크립트 추가 커밋 기준</span><span>07</span></div>
+</section>
+
+<!-- 08 결제 UI 개선 -->
+<section data-title="Conversion — Payment">
+  <div class="head"><b>QUPID AI</b><span>06 — Conversion Optimization</span></div>
+  <div style="display:flex;gap:90px;align-items:center;height:840px">
+    <div style="flex:1">
+      <div class="eyebrow">Payment UX</div>
+      <h1 style="margin:22px 0 30px">결제 직전에 멈추지 않도록<br>판단할 정보를 한곳에</h1>
+      <ul class="check">
+        <li>포인트 바로 <em>얼마를 쓰고 무엇을 받는지</em> 한눈에</li>
+        <li>50P 단위 충전 안내로 충전 금액 고민 줄이기</li>
+        <li>환불 조건을 툴팁으로 바로 확인</li>
+        <li>가채점·실채점 기간별 이용 범위와 만료일 명시</li>
+        <li>모바일에서 카드·버튼 크기와 정렬 다시 설계</li>
+      </ul>
+      <p class="sm" style="margin-top:34px;font-size:18px">정시 Pick 상품·결제 페이지 · 2026.11.04 — 11.16 (커밋 10건)</p>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="scr" style="background:#16151d">
+      <div style="padding:60px 18px 0">
+        <div style="font-size:13px;color:#b39dff;font-weight:700">정시 Pick 패키지</div>
+        <div style="font-size:22px;font-weight:800;margin:6px 0 16px;line-height:1.35">가채점부터 실채점까지<br>한 번에</div>
+        <div style="background:#24222f;border-radius:16px;padding:16px;border:1px solid rgba(135,95,255,.5)">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)"><span>필요 포인트</span><span>보유 120P</span></div>
+          <div style="font-size:30px;font-weight:800;margin:6px 0">300P</div>
+          <div style="height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden"><i style="display:block;width:40%;height:100%;background:linear-gradient(90deg,#875fff,#ff7ad9)"></i></div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:8px">부족한 180P · 50P 단위로 충전할 수 있어요</div>
+        </div>
+        <div style="margin-top:12px;background:#24222f;border-radius:16px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.75);line-height:1.6">
+          ✓ 2027학년도 정시 Pick 이용<br>✓ 실채점 업데이트 반영<br>✓ 미사용 시 포인트 환불 <span style="background:#fff;color:#111;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700">조건 보기</span>
+        </div>
+      </div>
+      <div class="m-cta" style="left:16px;right:16px"><div class="btn">포인트 충전하고 구매</div></div>
+    </div></div>
+  </div>
+  <div class="foot"><span>화면은 설명을 위해 재구성한 예시입니다.</span><span>08</span></div>
+</section>
+
+<!-- 09 정시 Pick 모바일 -->
+<section data-title="Conversion — Mobile">
+  <div class="head"><b>QUPID AI</b><span>07 — Mobile Responsive</span></div>
+  <div class="eyebrow">Mobile Experience</div>
+  <h1 style="margin:22px 0 14px">PC 전용 서비스를 <span class="hl">휴대폰에서 끝까지</span></h1>
+  <p>정시 Pick 전체(입력 · 리포트 · 추천 · 관심 대학 · 전략 · 전체 리스트)를 모바일 레이아웃으로 다시 설계하고 직접 구현했습니다.</p>
+  <div class="row" style="gap:34px;margin-top:36px;align-items:flex-start">
+    <div class="phone" style="height:610px"><div class="notch"></div><div class="scr">
+      <div class="m-head"><div class="t"><b>‹ 정시 Pick</b><span class="m-pill"><i></i>김서윤</span></div><div class="m-tabs"><span class="on">성적 정보 입력</span><span>분석 리포트</span><span>추천 대학</span></div></div>
+      <div class="m-body">
+        <div class="m-sec">내 성적표 <span class="m-badge">가채점</span></div>
+        <div class="m-table">
+          <div class="tr th"><div>영역</div><div>선택과목</div><div>원점수</div></div>
+          <div class="tr"><div>국어</div><div>언어와매체 ⌄</div><div>88</div></div>
+          <div class="tr"><div>수학</div><div>미적분 ⌄</div><div>84</div></div>
+          <div class="tr"><div>영어</div><div>-</div><div>92</div></div>
+          <div class="tr"><div>탐구1</div><div>화학1 ⌄</div><div>45</div></div>
+          <div class="tr"><div>탐구2</div><div>생명과학1 ⌄</div><div>44</div></div>
+        </div>
+      </div>
+      <div class="m-cta"><span class="ic"></span><div class="btn">라인업 보기</div><span class="orb"></span></div>
+    </div></div>
+    <div class="phone" style="height:610px"><div class="notch"></div><div class="scr">
+      <div class="m-head"><div class="t"><b>‹ 정시 Pick</b><span class="m-pill"><i></i>김서윤</span></div><div class="m-tabs"><span>분석 리포트</span><span class="on">추천 대학 리스트</span><span>관심 대학</span></div></div>
+      <div class="m-body">
+        <div class="m-sec">추천 대학 리스트 <span style="margin-left:auto;font-size:13px;color:rgba(255,255,255,.5)">가군 214 ⌄</span></div>
+        <div class="m-card"><span class="lg"></span><div class="tx"><div class="u">가 대학교 · 가군</div><div class="d">경영학과</div></div><span class="tier t-a">안정</span></div>
+        <div class="m-card"><span class="lg"></span><div class="tx"><div class="u">나 대학교 · 가군</div><div class="d">경제학부</div></div><span class="tier t-b">적정</span></div>
+        <div class="m-card"><span class="lg"></span><div class="tx"><div class="u">다 대학교 · 가군</div><div class="d">통계학과</div></div><span class="tier t-b">적정</span></div>
+        <div class="m-card"><span class="lg"></span><div class="tx"><div class="u">라 대학교 · 가군</div><div class="d">미디어학부</div></div><span class="tier t-c">도전</span></div>
+      </div>
+      <div class="m-cta"><div style="height:52px;flex:1;border:1px dashed rgba(255,255,255,.3);border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.6)">+ 나</div><div style="height:52px;flex:1;border:1px dashed rgba(255,255,255,.3);border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.6)">+ 다</div><div class="btn" style="flex:1.3">전략 설계</div><span class="orb"></span></div>
+    </div></div>
+    <div class="phone" style="height:610px"><div class="notch"></div><div class="scr">
+      <div class="m-head"><div class="t"><b>‹ 정시 Pick</b><span class="m-pill"><i></i>김서윤</span></div><div class="m-tabs"><span class="on">분석 리포트</span><span>추천 대학</span></div></div>
+      <div class="m-body" style="opacity:.35"><div class="m-sec">내 성적표</div><div class="m-card" style="height:120px"></div><div class="m-card" style="height:120px"></div></div>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.5)"></div>
+      <div class="sheet"><div style="font-size:18px;font-weight:800;margin-bottom:6px">학과 상세</div><div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:14px">가 대학교 경영학과 · 가군</div><div style="height:120px;border-radius:12px;background:#1e1e1e;margin-bottom:12px;position:relative;overflow:hidden"><svg viewBox="0 0 300 120" style="width:100%;height:100%"><polyline points="0,100 80,90 160,70 240,40 300,30" fill="none" stroke="#875fff" stroke-width="3"/><polyline points="0,105 80,98 160,85 240,60 300,52" fill="none" stroke="#34d399" stroke-width="3" opacity=".7"/></svg></div><div style="height:44px;border-radius:10px;background:#3a3846;display:grid;place-items:center;font-size:14px;margin-bottom:8px">진학사 실시간 경쟁률</div><div style="height:44px;border-radius:10px;background:#3a3846;display:grid;place-items:center;font-size:14px">유웨이 실시간 경쟁률</div></div>
+    </div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px;padding-top:10px">
+      <div class="card" style="padding:26px"><h3 style="font-size:24px">세로로 뒤집은 성적표</h3><p style="font-size:19px;margin-top:6px">가로로 긴 표를 영역별 한 줄로 바꿔 확대 없이 입력</p></div>
+      <div class="card" style="padding:26px"><h3 style="font-size:24px">엄지 영역의 CTA</h3><p style="font-size:19px;margin-top:6px">하단 고정 버튼 + 담은 군 칩, AI 큐피 버튼을 같은 높이로</p></div>
+      <div class="card" style="padding:26px"><h3 style="font-size:24px">바텀시트로 깊이 탐색</h3><p style="font-size:19px;margin-top:6px">학과 상세·비교·다운로드를 화면 이동 없이 시트로</p></div>
+      <div class="card" style="padding:26px"><h3 style="font-size:24px">공유받은 화면까지</h3><p style="font-size:19px;margin-top:6px">링크로 받은 리포트도 모바일에서 깨지지 않게</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>2026.12.01 — 12.16 · 정시 Pick V2 모바일 반응형 (Next.js) · 화면은 예시 데이터로 재구성</span><span>09</span></div>
+</section>
+
+<!-- 10 진입 장벽 낮추기 -->
+<section data-title="Entry friction">
+  <div class="head"><b>QUPID AI</b><span>08 — Lower the entry barrier</span></div>
+  <div class="eyebrow">Conversion Optimization</div>
+  <h1 style="margin:22px 0 30px">가입 버튼까지 가는 길을<br>더 짧고 더 빠르게</h1>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr;gap:40px;align-items:start">
+    <div class="row" style="gap:28px;align-items:flex-end">
+      <div class="phone" style="height:560px"><div class="notch"></div><div class="scr" style="background:#1a1922">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div>
+        <div class="sheet" style="padding:18px 20px 26px">
+          <div style="text-align:right;font-size:22px;color:rgba(255,255,255,.8)">✕</div>
+          <div style="text-align:center;font-size:24px;font-weight:800;margin:4px 0 18px">로그인</div>
+          <div style="height:50px;border-radius:8px;background:#24222f;border:.5px solid rgba(255,255,255,.2);padding:0 16px;display:flex;align-items:center;color:rgba(255,255,255,.4);margin-bottom:12px">휴대폰번호 혹은 이메일</div>
+          <div style="height:50px;border-radius:8px;background:#24222f;border:.5px solid rgba(255,255,255,.2);padding:0 16px;display:flex;align-items:center;color:rgba(255,255,255,.4);margin-bottom:12px">비밀번호</div>
+          <div style="height:50px;border-radius:8px;background:#875fff;display:grid;place-items:center;font-weight:700;margin-bottom:18px">로그인</div>
+          <div style="display:flex;justify-content:center;gap:16px"><span style="width:48px;height:48px;border-radius:50%;background:#f9db00"></span><span style="width:48px;height:48px;border-radius:50%;background:#01c73c"></span></div>
+          <div style="text-align:center;font-size:13px;color:rgba(255,255,255,.55);margin-top:16px">회원가입 | 아이디 찾기 | 비밀번호 찾기</div>
+        </div>
+      </div></div>
+      <div style="flex:1">
+        <h3>로그인 모달</h3>
+        <p style="font-size:20px;margin-top:10px">PC는 화면 위 모달, 모바일은 엄지가 닿는 바텀시트로. 브라우저 자동완성 상태까지 다크 테마에 맞췄습니다.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h3>메인 페이지 첫 화면 속도</h3>
+      <div class="card" style="padding:22px 30px">
+        <div class="sm">메인 배너 이미지 (장당)</div>
+        <div class="row" style="margin-top:12px;gap:22px;align-items:baseline"><span class="mid" style="color:var(--w40);font-size:46px">410~650KB</span><span class="arrow">→</span><span class="mid" style="font-size:46px">8~33KB</span></div>
+        <p style="font-size:19px;margin-top:10px">PNG를 화면 크기에 맞춘 AVIF·WebP로 교체</p>
+      </div>
+      <div class="card" style="padding:22px 30px">
+        <div class="sm">Pretendard 폰트 (굵기당)</div>
+        <div class="row" style="margin-top:12px;gap:22px;align-items:baseline"><span class="mid" style="color:var(--w40);font-size:46px">약 760KB</span><span class="arrow">→</span><span class="mid" style="font-size:46px">약 225KB</span></div>
+        <p style="font-size:19px;margin-top:10px">한글 2,350자 서브셋 + font-display: swap</p>
+      </div>
+      <div class="card" style="padding:22px 30px">
+        <div class="sm">첫 화면 등장 시점</div>
+        <h3 style="margin-top:10px;font-size:26px">모든 이미지 로드 후 → 화면 구조 준비 즉시</h3>
+        <p style="font-size:19px;margin-top:8px">스크롤 애니메이션 시작을 load에서 DOMContentLoaded로</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>2026.12.15 반영 · 용량: 실제 변환 파일 기준</span><span>10</span></div>
+</section>
+
+<!-- 11 디자인 엔지니어링 -->
+<section data-title="Design Engineering">
+  <div class="head"><b>QUPID AI</b><span>09 — End-to-End Execution</span></div>
+  <div class="eyebrow">End-to-End Execution</div>
+  <h1 style="margin:22px 0 46px">디자인 파일에서 멈추지 않고<br>배포되는 코드까지</h1>
+  <div class="row" style="gap:20px;align-items:stretch">
+    <div class="step"><span class="n">01 · 정의</span><h3>GA4 · Clarity로<br>문제 찾기</h3></div>
+    <div class="step"><span class="n">02 · 설계</span><h3>Figma에서<br>흐름·화면 설계</h3></div>
+    <div class="step"><span class="n">03 · 구현</span><h3>Next.js ·<br>TypeScript 구현</h3></div>
+    <div class="step"><span class="n">04 · 검증</span><h3>타입·린트 검사<br>+ 기기별 QA</h3></div>
+    <div class="step" style="background:linear-gradient(160deg,#3a1f99,#1c1a28)"><span class="n">05 · 배포</span><h3>Git → CI/CD<br>개발 서버 확인</h3></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:28px;margin-top:40px">
+    <div class="card">
+      <h3>디자인 시스템을 코드로</h3>
+      <p style="font-size:21px;margin-top:10px">CTA · 버튼 · 브레드크럼 · 입력 · 알럿 · 바텀시트 등 49종 컴포넌트 가이드를 사내 디자인 페이지로 만들고, 서비스 화면이 같은 컴포넌트를 쓰도록 맞췄습니다.</p>
+      <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:22px">
+        <span class="chip">ButtonGuide</span><span class="chip">CTAGuide</span><span class="chip">BottomCTAGuide</span><span class="chip">BreadcrumbGuide</span><span class="chip">InputGuide</span><span class="chip">LoginGuide</span><span class="chip">GlowCardGuide</span><span class="chip">+42</span>
+      </div>
+    </div>
+    <div class="card mono" style="font-size:19px;line-height:1.7;color:var(--w60);background:#100f17">
+      <div><span style="color:#ff7ad9">export function</span> <span style="color:#fff">BottomDock</span>({ compact }) {</div>
+      <div style="padding-left:28px">// 모바일 — 화면 폭 가득 CTA</div>
+      <div style="padding-left:28px"><span style="color:#ff7ad9">if</span> (isCompact) <span style="color:#ff7ad9">return</span> &lt;<span style="color:#b39dff">Dock</span>&gt;{compact}&lt;/<span style="color:#b39dff">Dock</span>&gt;</div>
+      <div style="padding-left:28px">// PC — 가운데 알약</div>
+      <div style="padding-left:28px"><span style="color:#ff7ad9">return</span> &lt;<span style="color:#b39dff">Pill</span>&gt;{children}&lt;/<span style="color:#b39dff">Pill</span>&gt;</div>
+      <div>}</div>
+      <div style="margin-top:14px;color:var(--w40)">ui/ 는 화면만 · logic/ 이 데이터 — 규칙을 가드로 검사</div>
+    </div>
+  </div>
+  <div class="foot"><span>정시 Pick V2 코드 구조 예시 (요약)</span><span>11</span></div>
+</section>
+
+<!-- 12 성과 신호 -->
+<section data-title="Results">
+  <div class="head"><b>QUPID AI</b><span>10 — Early signals</span></div>
+  <div class="eyebrow">Results</div>
+  <h1 style="margin:22px 0 40px">모바일 개선이 쌓인 11~12월,<br><span class="hl">가입의 중심이 휴대폰으로</span> 옮겨왔습니다.</h1>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:40px">
+    <div>
+      <h3 style="margin-bottom:6px">회원가입 완료 중 모바일 비중</h3>
+      <div class="cols">
+        <div class="c dim"><b>24%</b><i style="height:24%"></i></div>
+        <div class="c dim"><b>21%</b><i style="height:21%"></i></div>
+        <div class="c dim"><b>17%</b><i style="height:17%"></i></div>
+        <div class="c dim"><b>20%</b><i style="height:20%"></i></div>
+        <div class="c"><b>46%</b><i style="height:46%"></i></div>
+        <div class="c"><b>65%</b><i style="height:65%"></i></div>
+      </div>
+      <div class="cols-x"><span>1~7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월 1~15일</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="card" style="padding:30px"><div class="sm">모바일 가입 완료 (건)</div><div class="row" style="margin-top:12px;gap:20px;align-items:baseline"><span class="mid" style="color:var(--w40)">83</span><span class="arrow">→</span><span class="mid">407</span></div><p style="font-size:19px;margin-top:8px">9월 한 달 → 12월 보름</p></div>
+      <div class="card" style="padding:30px"><div class="sm">구매 중 모바일 비중</div><div class="row" style="margin-top:12px;gap:20px;align-items:baseline"><span class="mid" style="color:var(--w40)">6.1%</span><span class="arrow">→</span><span class="mid">36.7%</span></div><p style="font-size:19px;margin-top:8px">1~7월 → 12월 1~15일</p></div>
+      <div class="card" style="padding:30px"><div class="sm">매출 중 모바일 비중</div><div class="row" style="margin-top:12px;gap:20px;align-items:baseline"><span class="mid" style="color:var(--w40)">1.0%</span><span class="arrow">→</span><span class="mid">14.0%</span></div><p style="font-size:19px;margin-top:8px">1~7월 → 12월 1~15일</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>GA4 · complete_signup / purchase · 같은 기간 SNS 광고 등 모바일 유입도 함께 늘어 UI 개선 효과만 따로 분리한 수치는 아닙니다.</span><span>12</span></div>
+</section>
+
+<!-- 13 브랜드 경험 -->
+<section data-title="Brand Experience">
+  <div class="head"><b>QUPID AI</b><span>11 — Brand experience</span></div>
+  <div style="display:flex;gap:70px;align-items:center;height:840px">
+    <div style="width:640px;flex:none">
+      <div class="eyebrow">Character &amp; Campaign</div>
+      <h1 style="margin:22px 0 30px">수험생을 응원하는<br>합격 선물 세트</h1>
+      <p>찹쌀떡·엿·네잎클로버에서 착안해 찹쌀이·엿차·럭키러버 캐릭터를 만들고, 정시 Pick 프로모션과 이벤트 페이지, 캠페인 비주얼로 이어지게 했습니다.</p>
+      <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:30px"><span class="chip">캐릭터 디자인</span><span class="chip">프로모션 페이지</span><span class="chip">모바일 반응형 이벤트</span><span class="chip">캠페인 비주얼</span></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+      <div style="border-radius:28px;overflow:hidden;background:#fff"><img src="projects/QupidAI/pf/characters.webp" alt="엿차, 찹쌀이, 럭키러버 캐릭터" style="width:100%;display:block"></div>
+      <div style="border-radius:28px;overflow:hidden;height:300px"><img src="projects/QupidAI/pf/campaign.webp" alt="QupidAI 캠페인 이미지" style="width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block"></div>
+    </div>
+  </div>
+  <div class="foot"><span>엿차 · 찹쌀이 · 럭키러버 / 캠페인 이미지</span><span>13</span></div>
+</section>
+
+<!-- 14 회고 -->
+<section data-title="Reflection" style="background:radial-gradient(ellipse at 80% 20%,#3a1f99,transparent 55%),var(--bg)">
+  <div class="head"><b>QUPID AI</b><span>12 — Reflection</span></div>
+  <div class="eyebrow">Next</div>
+  <h1 style="margin:22px 0 30px">다음 목표는<br><span class="hl">휴대폰 한 명당 가입률</span>입니다.</h1>
+  <p style="max-width:1300px">모바일 가입 건수와 비중은 크게 늘었지만, 모바일 사용자 한 명이 가입까지 가는 비율은 4~6%대에 머물러 있습니다. Clarity 기록으로 모바일 가입 흐름의 이탈 지점을 찾고, PC(13.7%)와의 차이를 줄이는 것이 다음 과제입니다.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:60px">
+    <div class="card"><div class="sm">지금 · 모바일 가입 완료율</div><div class="mid" style="margin-top:14px">5.1%</div></div>
+    <div class="card"><div class="sm">비교 · PC 가입 완료율</div><div class="mid" style="margin-top:14px;color:var(--w60)">13.7%</div></div>
+    <div class="card" style="border-color:var(--v)"><div class="sm">다음 · 모바일 흐름 개선</div><h3 style="margin-top:14px">Clarity 이탈 구간 → 화면 개선 → 재측정</h3></div>
+  </div>
+  <div style="position:absolute;left:120px;bottom:120px"><h3>추주희</h3><p style="font-size:20px">Product Designer · Design Engineer — QupidAI</p></div>
+  <div class="foot"><span>Thank you</span><span>14</span></div>
+</section>
+
+</main>
+
+<nav>
+  <button id="prev" aria-label="이전 페이지">←</button>
+  <select id="toc" aria-label="목차"></select>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="다음 페이지">→</button>
+  <button class="pdf" id="pdf">PDF로 저장</button>
+</nav>
+
+<script>
+(function () {
+  const pages = [...document.querySelectorAll('section')];
+  const toc = document.getElementById('toc'), count = document.getElementById('count');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  pages.forEach((p, i) => { const o = document.createElement('option'); o.textContent = String(i + 1).padStart(2, '0') + '  ' + (p.dataset.title || ''); toc.appendChild(o); });
+  let n = Math.max(0, Math.min(pages.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function show(i) {
+    n = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach((p, j) => p.classList.toggle('active', j === n));
+    toc.selectedIndex = n; count.textContent = (n + 1) + ' / ' + pages.length;
+    prev.disabled = n === 0; next.disabled = n === pages.length - 1;
+    history.replaceState(null, '', '#' + (n + 1));
+  }
+  function fit() { document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1920, (innerHeight - 60) / 1080)); }
+  addEventListener('resize', fit); fit(); show(n);
+  prev.onclick = () => show(n - 1); next.onclick = () => show(n + 1); toc.onchange = () => show(toc.selectedIndex);
+  addEventListener('keydown', (e) => {
+    if (e.target === toc) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(n + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(n - 1); }
+  });
+  // 터치 스와이프
+  let sx = null;
+  addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(n + (dx < 0 ? 1 : -1)); sx = null; });
+  document.getElementById('pdf').onclick = () => window.print();
+})();
+</script>
+</body>
+</html>

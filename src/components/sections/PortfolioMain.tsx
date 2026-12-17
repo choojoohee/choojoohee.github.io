@@ -4,15 +4,24 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Gnb } from "@/components/layout/Gnb";
 import AboutView from "@/components/sections/AboutView";
+import AboutPage from "@/components/sections/AboutPage";
 import BooksShelf from "@/components/sections/BooksShelf";
 import ProcessBoard from "@/components/sections/ProcessBoard";
 import IntroSplash from "@/components/motion/IntroSplash";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import FullscreenPanel from "@/components/ui/FullscreenPanel";
+import ChatThread, { type ChatMessage } from "@/components/sections/ChatThread";
 import { profile } from "@/data/profile";
 import { matchMenu } from "@/features/search/matchMenu";
+import { answer, type Project } from "@/lib/answerEngine";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { gnb, explore } from "@/data/navigation";
+
+// 메뉴 ↔ URL 해시(slug) 매핑 (예: About ↔ #about)
+const MENU_LABELS = [...gnb.map((g) => g.label), ...explore.map((e) => e.label)];
+const slugOf = (label: string) => label.toLowerCase();
+const menuFromSlug = (slug: string) => MENU_LABELS.find((l) => l.toLowerCase() === slug) ?? null;
 
 /**
  * 포트폴리오 메인 — AI 에이전트 입구.
@@ -25,6 +34,13 @@ export default function PortfolioMain() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [panelQuery, setPanelQuery] = useState("");
 
+  // AI 에이전트 챗 (자체 검색 — OpenAI 없이 로컬 매칭)
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const chatBottom = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    chatBottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
   // 첫 진입 스플래시: null=판단 전, true=표시, false=숨김 (최초 1회만)
   // 인트로: 새로고침/첫 로드마다 실행 (ChooJoohee → 감성문구 → 메인)
   const [intro, setIntro] = useState(true);
@@ -32,16 +48,18 @@ export default function PortfolioMain() {
     setIntro(false);
   }
 
-  useOverlayHistory(setActiveMenu);
+  useOverlayHistory(setActiveMenu, menuFromSlug);
 
   function openMenu(label: string) {
     setPanelQuery("");
+    // URL 해시로 위치 표시 (…/#about). pushState라 새로고침 없음.
+    window.history.pushState({ menu: label }, "", `#${slugOf(label)}`);
     setActiveMenu(label);
-    window.history.pushState({ menu: label }, "");
   }
 
   function closePanel() {
-    // X → 재로드/인트로 없이 즉시 메인으로 (상태만 닫음)
+    // X → 재로드/인트로 없이 즉시 메인으로. 해시 제거해 URL도 기본으로.
+    window.history.pushState({ menu: null }, "", window.location.pathname + window.location.search);
     setActiveMenu(null);
   }
 
@@ -49,19 +67,34 @@ export default function PortfolioMain() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
-    const label = matchMenu(q);
-    if (label) openMenu(label);
+    setQuery("");
+    setMessages((m) => [...m, { role: "user", text: q }, { role: "typing" }]);
+    const reply = answer(q);
+    window.setTimeout(() => {
+      setMessages((m) => [...m.filter((x) => x.role !== "typing"), { role: "bot", text: reply.text, cards: reply.cards }]);
+    }, 650);
   }
+
+  function onCard(p: Project) {
+    if (p.menu) openMenu(p.menu);
+  }
+
+  // About/Work/Contact(= GNB 메뉴)일 땐 상단 GNB 노출 + 검색창·X 숨김
+  const isGnbMenu = activeMenu != null && gnb.some((g) => g.label === activeMenu);
 
   return (
     <div
       className="min-h-screen w-full flex flex-col"
       style={{ backgroundColor: "var(--bg-page)", color: "var(--ink)" }}
     >
-      <Gnb onOpen={openMenu} />
+      <Gnb onOpen={openMenu} active={activeMenu} />
 
       <main className="flex-1 flex items-center justify-center px-6">
-        <form onSubmit={handleSubmit} className="w-full max-w-[560px]">
+        <div className="w-full max-w-[560px]">
+          {messages.length > 0 && (
+            <ChatThread messages={messages} onCard={onCard} bottomRef={chatBottom} />
+          )}
+          <form onSubmit={handleSubmit} className="w-full">
           <Card>
             <div className="relative min-h-[132px]">
               {query === "" && !focused && <Typewriter phrases={profile.prompts} />}
@@ -92,10 +125,11 @@ export default function PortfolioMain() {
               </Button>
             </div>
           </Card>
-          <p className="mt-3 text-center text-[13px] text-neutral-400">
-            Ask the portfolio
-          </p>
-        </form>
+          {messages.length === 0 && (
+            <p className="mt-3 text-center text-[13px] text-neutral-400">Ask the portfolio</p>
+          )}
+          </form>
+        </div>
       </main>
 
       <Footer onOpen={openMenu} />
@@ -111,7 +145,9 @@ export default function PortfolioMain() {
           if (label) openMenu(label);
         }}
         searchPlaceholder="포트폴리오 검색..."
-        bare={activeMenu === "Branding" || activeMenu === "Work"}
+        bare={activeMenu === "Branding" || activeMenu === "Work" || activeMenu === "About"}
+        header={isGnbMenu ? <Gnb onOpen={openMenu} active={activeMenu} /> : undefined}
+        showControls={!isGnbMenu}
       >
         {activeMenu === "Books" ? (
           <BooksShelf query={panelQuery} />
@@ -119,6 +155,8 @@ export default function PortfolioMain() {
           <ProcessBoard />
         ) : activeMenu === "Work" ? (
           <AboutView onOpen={openMenu} />
+        ) : activeMenu === "About" ? (
+          <AboutPage />
         ) : (
           <div className="flex min-h-full items-center justify-center">
             <p className="text-[15px] text-neutral-400">{activeMenu} — 준비 중입니다.</p>

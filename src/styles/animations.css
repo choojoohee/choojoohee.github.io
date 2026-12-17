@@ -1,3 +1,28 @@
+/* 자기소개서 — 스크롤이 문장을 지나면 형광 블록이 왼쪽에서 채워진다 */
+.scroll-mark {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--primary), var(--primary));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  padding: 0.08em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-mark.is-drawn {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-mark {
+    transition: none;
+    background-size: 100% 100%;
+  }
+}
+
 @keyframes bookRise {
   from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: translateY(0); }

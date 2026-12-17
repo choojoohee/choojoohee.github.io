@@ -14,6 +14,8 @@ export default function FullscreenPanel({
   onSubmit,
   searchPlaceholder = "포트폴리오 검색...",
   bare = false,
+  header,
+  showControls = true,
   children,
 }: {
   open: boolean;
@@ -23,6 +25,8 @@ export default function FullscreenPanel({
   onSubmit?: (q: string) => void;
   searchPlaceholder?: string;
   bare?: boolean; // true면 스크롤 없이 패널을 꽉 채움(캔버스/보드용)
+  header?: ReactNode; // 상단 영역(예: GNB)
+  showControls?: boolean; // false면 하단 검색창·우상단 X 숨김
   children: ReactNode;
 }) {
   const [mounted, setMounted] = useState(false);
@@ -56,31 +60,37 @@ export default function FullscreenPanel({
       role="dialog"
       aria-modal="true"
     >
-      {/* 콘텐츠 영역 */}
-      {bare ? (
-        <div className="absolute inset-0 overflow-hidden">{children}</div>
-      ) : (
-        <div
-          className={`h-full w-full overflow-y-auto pb-32 transition-transform duration-300 ${
-            mounted ? "translate-y-0" : "translate-y-3"
-          }`}
+      {/* 콘텐츠 영역 (상단 header + 본문) */}
+      <div className="absolute inset-0 flex flex-col overflow-hidden">
+        {header}
+        {bare ? (
+          <div className="relative min-h-0 flex-1 overflow-hidden">{children}</div>
+        ) : (
+          <div
+            className={`min-h-0 flex-1 overflow-y-auto pb-32 transition-transform duration-300 ${
+              mounted ? "translate-y-0" : "translate-y-3"
+            }`}
+          >
+            {children}
+          </div>
+        )}
+      </div>
+
+      {/* 우측 상단: 닫기 */}
+      {showControls && (
+        <button
+          type="button"
+          onClick={() => onClose(true)}
+          aria-label="닫기"
+          className="absolute right-6 top-6 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/30 text-neutral-700 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition hover:bg-white/50 active:scale-95"
+          style={{ WebkitBackdropFilter: "blur(24px)" }}
         >
-          {children}
-        </div>
+          <CloseIcon className="h-5 w-5" />
+        </button>
       )}
 
-      {/* 우측 상단: 닫기 (항상) */}
-      <button
-        type="button"
-        onClick={() => onClose(true)}
-        aria-label="닫기"
-        className="absolute right-6 top-6 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/30 text-neutral-700 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition hover:bg-white/50 active:scale-95"
-        style={{ WebkitBackdropFilter: "blur(24px)" }}
-      >
-        <CloseIcon className="h-5 w-5" />
-      </button>
-
       {/* 하단: 애플 글래스 검색 인풋 */}
+      {showControls && (
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-6">
         <div className="pointer-events-auto flex items-center gap-2.5">
           {/* 글래스 검색 인풋 */}
@@ -111,6 +121,7 @@ export default function FullscreenPanel({
           </form>
         </div>
       </div>
+      )}
     </div>
   );
 }
