@@ -3,12 +3,12 @@ When Cursor auto-generates a Git commit message for this repository, follow this
 ## Prefix
 The prefix is chosen from the OS of the machine running Cursor, never from previous commits.
 
-This workspace path is /Users/choojoohee/Developer/choojoohee (macOS, Darwin). On this machine the message MUST start with "집 : " (집, one space, colon, one space).
+This repository is used on two machines: a Mac at home (/Users/choojoohee/Developer/choojoohee) and a Windows PC at the office (D:\choojoohee). Check which one you are running on now.
 
 - macOS / Darwin / path under /Users/ → 집 : 
 - Windows / a drive-letter path such as D:\ → 회사 : 
 
-Git history on this repo incorrectly used "회사 : " from a Mac. Do not copy that prefix. If the OS is macOS, "회사 : " is wrong.
+Never copy the prefix from previous commits or from the examples below. The git hook .githooks/commit-msg also forces the correct prefix at commit time.
 
 ## What the sentence describes
 After the prefix, write one Korean sentence about the change the user actually made.
@@ -25,7 +25,8 @@ package-lock.json keys named "libc" are npm optional-dependency platform tags. D
 If src and public both changed, mention both. If only public assets changed, say that, not the lockfile.
 
 ## Shape
-집 : <what changed and why, one sentence>
+<집 or 회사> : <what changed and why, one sentence>
 
-Good: 집 : 포트폴리오 public에 프로젝트 이미지와 영상을 추가.
+Good (Mac): 집 : 포트폴리오 public에 프로젝트 이미지와 영상을 추가.
+Good (Windows): 회사 : 메인 입력창에 Enter 제출 기능을 추가.
 Bad: package-lock.json에서 'libc' 항목 제거 및 관련 정보 정리.

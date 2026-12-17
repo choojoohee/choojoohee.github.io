@@ -1,10 +1,15 @@
 ---
-description: macOS 커밋 메시지는 집 : 로 시작하고, 잠금 파일이 아니라 실제 변경을 쓴다
+description: 커밋 메시지 접두어는 OS로 정한다 — macOS는 "집 : ", Windows는 "회사 : "
 alwaysApply: true
 ---
 
 When Cursor auto-generates a Git commit message, follow `.cursorrules`.
 
-This machine is macOS. The message is one line and MUST start with `집 : `. Do not copy `회사 : ` from older commits. `회사 : ` is for Windows only.
+This repository is used on two machines. Decide the prefix from the OS you are running on right now, never from this file's examples or previous commits:
+
+- macOS / Darwin / a path under /Users/ → `집 : `
+- Windows / a drive-letter path such as D:\ → `회사 : `
+
+A git hook (.githooks/commit-msg) also corrects the prefix at commit time, so if unsure, write the sentence correctly and let the hook fix the prefix.
 
 Describe src/, app/, and public/ changes. Ignore package-lock.json `libc` platform-tag deletions unless that file is the only change. Do not summarize a src or asset update as lockfile cleanup.

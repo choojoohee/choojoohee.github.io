@@ -1,0 +1,32 @@
+#!/bin/sh
+# 커밋 접두어를 실제 OS에 맞게 고정한다 — macOS: "집 : ", Windows: "회사 : "
+# 메시지를 누가 썼든(사람, Cursor, Claude, Codex) 커밋 직전에 이 훅이 바로잡는다.
+# 설치: npm install 시 자동 (scripts/setup-hooks.mjs) — 수동: git config core.hooksPath .githooks
+
+MSG_FILE="$1"
+
+case "$(uname -s 2>/dev/null)" in
+  Darwin) PREFIX="집" ;;
+  MINGW* | MSYS* | CYGWIN* | Windows_NT) PREFIX="회사" ;;
+  *) exit 0 ;; # 그 외(Linux, CI 등)는 건드리지 않음
+esac
+
+FIRST=$(head -n 1 "$MSG_FILE" | tr -d '\r')
+
+# 빈 메시지·머지·리버트·fixup 커밋은 그대로 둔다
+case "$FIRST" in
+  "" | "#"* | "Merge "* | "Revert "* | "fixup!"* | "squash!"*) exit 0 ;;
+esac
+
+# 기존 접두어(집/회사, 콜론 앞뒤 공백 유무 상관없이)를 떼고 올바른 접두어를 붙인다
+REST=$(printf '%s\n' "$FIRST" | sed -E 's/^[[:space:]]*(집|회사)[[:space:]]*:[[:space:]]*//')
+NEW="$PREFIX : $REST"
+
+[ "$NEW" = "$FIRST" ] && exit 0
+
+TMP="$MSG_FILE.prefix.tmp"
+{
+  printf '%s\n' "$NEW"
+  tail -n +2 "$MSG_FILE"
+} > "$TMP" && cat "$TMP" > "$MSG_FILE"
+rm -f "$TMP"
